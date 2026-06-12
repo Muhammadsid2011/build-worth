@@ -111,65 +111,133 @@ const FIELDS = {
     ],
 };
 
-const CERTIFICATIONS = [
-    "AWS Certified Solutions Architect",
-    "AWS Certified Developer",
-    "Google Cloud Certified Associate",
-    "Microsoft Azure Fundamentals",
-    "Kubernetes Certified Application Developer (CKAD)",
-    "Certified Kubernetes Administrator (CKA)",
-    "CompTIA Security+",
-    "Certified Ethical Hacker (CEH)",
-    "CISSP",
-    "Oracle Certified Associate Java Programmer",
-    "Scrum Master (CSM)",
-    "Professional Scrum Master (PSM)",
-    "MongoDB Certified Associate",
-    "Red Hat Certified System Administrator",
-    "AWS Solutions Architect Professional",
-];
-
 const SKILLS = [
+    // Programming Languages
     "JavaScript",
     "TypeScript",
     "Python",
     "Java",
     "C++",
+    "C#",
     "Go",
     "Rust",
+    "PHP",
+    "Ruby",
+    "Swift",
+    "Kotlin",
+    "R",
+    "MATLAB",
+    "Scala",
+    "Elixir",
+    
+    // Frontend Frameworks & Libraries
     "React",
     "Vue.js",
     "Angular",
+    "Next.js",
+    "Svelte",
+    "jQuery",
+    "Tailwind CSS",
+    "Bootstrap",
+    "Material UI",
+    "Ant Design",
+    "SCSS/SASS",
+    "CSS-in-JS",
+    "Webpack",
+    "Vite",
+    
+    // Backend Frameworks
     "Node.js",
+    "Express.js",
     "Django",
+    "Flask",
     "FastAPI",
     "Spring Boot",
-    "Kubernetes",
-    "Docker",
-    "AWS",
-    "Google Cloud",
-    "Azure",
-    "Linux",
-    "Git",
-    "CI/CD",
-    "Terraform",
-    "PostgreSQL",
-    "MongoDB",
-    "Redis",
-    "Elasticsearch",
+    "ASP.NET Core",
+    "Ruby on Rails",
+    "Laravel",
+    "NestJS",
     "GraphQL",
     "REST APIs",
-    "Microservices",
-    "System Design",
+    
+    // Databases
+    "MongoDB",
+    "PostgreSQL",
+    "MySQL",
+    "Redis",
+    "Cassandra",
+    "Elasticsearch",
+    "Firebase",
+    "DynamoDB",
+    "Oracle",
+    "SQL Server",
+    "Neo4j",
+    "Supabase",
+    
+    // Cloud Platforms
+    "AWS",
+    "Google Cloud Platform",
+    "Microsoft Azure",
+    "DigitalOcean",
+    "Heroku",
+    "Vercel",
+    "Netlify",
+    
+    // DevOps & Infrastructure
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "GitLab CI/CD",
+    "GitHub Actions",
+    "Terraform",
+    "Ansible",
+    "CI/CD",
+    "Git",
+    "SVN",
+    
+    // Mobile Development
+    "React Native",
+    "Flutter",
+    "iOS Development",
+    "Android Development",
+    "Xamarin",
+    
+    // Data Science & AI/ML
     "Machine Learning",
+    "Deep Learning",
     "TensorFlow",
     "PyTorch",
+    "Scikit-learn",
+    "Pandas",
+    "NumPy",
     "Data Analysis",
-    "SQL",
-    "Agile",
-    "Scrum",
-    "Leadership",
+    "Data Visualization",
+    "Jupyter",
+    
+    // Testing
+    "Jest",
+    "Mocha",
+    "Pytest",
+    "JUnit",
+    "Selenium",
+    "Cypress",
+    "Unit Testing",
+    "Integration Testing",
+    
+    // Other Important Skills
+    "System Design",
+    "Microservices",
+    "API Design",
+    "Database Design",
+    "Web Security",
+    "Authentication",
+    "OAuth",
+    "JWT",
+    "Problem Solving",
+    "Code Review",
+    "Agile/Scrum",
     "Communication",
+    "Leadership",
 ];
 
 export default function PredictorForm() {
@@ -184,13 +252,9 @@ export default function PredictorForm() {
         experience: "",
         education: "Bachelor",
         skills: [],
-        certifications: [],
         employmentType: "Full-time",
-        currentSalary: "",
         companySize: "Medium",
         workEnvironment: "Hybrid",
-        leadershipYears: "0",
-        techStack: "",
     });
 
     const handleInputChange = (e) => {
@@ -207,15 +271,6 @@ export default function PredictorForm() {
             skills: prev.skills.includes(skill)
                 ? prev.skills.filter((s) => s !== skill)
                 : [...prev.skills, skill],
-        }));
-    };
-
-    const handleCertificationToggle = (cert) => {
-        setFormData((prev) => ({
-            ...prev,
-            certifications: prev.certifications.includes(cert)
-                ? prev.certifications.filter((c) => c !== cert)
-                : [...prev.certifications, cert],
         }));
     };
 
@@ -261,48 +316,52 @@ export default function PredictorForm() {
     const specializations = formData.field ? FIELDS[formData.field] : [];
 
     return (
-        <section id="predict" className="py-20 bg-gradient-to-b from-transparent via-blue-50/50 to-transparent dark:via-slate-800/50">
-            <div className="section-container">
-                <div className="max-w-4xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                                Calculate Your Worth
+        <section id="predict" className="py-16 md:py-24 bg-gradient-to-b from-white via-blue-50/30 to-white dark:from-slate-900 dark:via-slate-800/30 dark:to-slate-900">
+            <div className="px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl mx-auto">
+                    {/* Section Header */}
+                    <div className="text-center mb-8 md:mb-12">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 md:mb-4">
+                            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent">
+                                Predict Your Salary
                             </span>
                         </h2>
-                        <p className="text-gray-600 dark:text-gray-300 text-lg">
-                            Answer a few questions about your experience and skills to get an
-                            AI-powered salary prediction.
+                        <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+                            Tell us about your experience and get an AI-powered salary prediction in seconds.
                         </p>
                     </div>
 
+                    {/* Form */}
                     <form
                         onSubmit={handleSubmit}
-                        className="card bg-white dark:bg-slate-800 shadow-2xl border border-gray-200 dark:border-slate-700"
+                        className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl md:shadow-2xl border border-gray-200 dark:border-slate-700 overflow-hidden"
                     >
-                        <div className="card-body gap-8">
-                            {/* Personal Information */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Personal Information
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="p-6 md:p-8 space-y-6 md:space-y-8">
+                            {/* Step 1: Location */}
+                            <div className="space-y-4">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+                                        <span className="text-white font-bold text-sm">1</span>
+                                    </div>
+                                    <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">Your Location</h3>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                                     <input
                                         type="text"
                                         name="name"
                                         placeholder="Name (optional)"
                                         value={formData.name}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
                                     />
                                     <select
                                         name="country"
                                         value={formData.country}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
                                         required
                                     >
-                                        <option value="">Select Country *</option>
+                                        <option value="">Country *</option>
                                         {COUNTRIES.map((c) => (
                                             <option key={c} value={c}>
                                                 {c}
@@ -315,23 +374,26 @@ export default function PredictorForm() {
                                         placeholder="City *"
                                         value={formData.city}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
                                         required
                                     />
                                 </div>
                             </div>
 
-                            {/* Career Information */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Career Information
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            {/* Step 2: Career Details */}
+                            <div className="space-y-4">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+                                        <span className="text-white font-bold text-sm">2</span>
+                                    </div>
+                                    <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">Your Career</h3>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                                     <select
                                         name="field"
                                         value={formData.field}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
                                         required
                                     >
                                         <option value="">Select Field *</option>
@@ -345,7 +407,7 @@ export default function PredictorForm() {
                                         name="specialization"
                                         value={formData.specialization}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
                                         disabled={!formData.field}
                                         required
                                     >
@@ -357,30 +419,23 @@ export default function PredictorForm() {
                                         ))}
                                     </select>
                                 </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="label">
-                                            <span className="label-text dark:text-gray-300">
-                                                Years of Experience *
-                                            </span>
-                                        </label>
-                                        <input
-                                            type="number"
-                                            name="experience"
-                                            placeholder="Years"
-                                            min="0"
-                                            max="60"
-                                            value={formData.experience}
-                                            onChange={handleInputChange}
-                                            className="input-field"
-                                            required
-                                        />
-                                    </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                                    <input
+                                        type="number"
+                                        name="experience"
+                                        placeholder="Years of Experience *"
+                                        min="0"
+                                        max="60"
+                                        value={formData.experience}
+                                        onChange={handleInputChange}
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
+                                        required
+                                    />
                                     <select
                                         name="education"
                                         value={formData.education}
                                         onChange={handleInputChange}
-                                        className="input-field"
+                                        className="w-full px-4 py-2.5 md:py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition"
                                     >
                                         <option value="High School">High School</option>
                                         <option value="Associate">Associate Degree</option>
@@ -391,161 +446,54 @@ export default function PredictorForm() {
                                 </div>
                             </div>
 
-                            {/* Skills Selection */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Skills
-                                </h3>
+                            {/* Step 3: Top Skills */}
+                            <div className="space-y-4">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+                                        <span className="text-white font-bold text-sm">3</span>
+                                    </div>
+                                    <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">Your Skills</h3>
+                                    <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto">Select your top skills</span>
+                                </div>
                                 <div className="flex flex-wrap gap-2">
                                     {SKILLS.map((skill) => (
                                         <button
                                             key={skill}
                                             type="button"
                                             onClick={() => handleSkillToggle(skill)}
-                                            className={`badge badge-lg p-3 cursor-pointer transition ${formData.skills.includes(skill)
-                                                    ? "badge-primary"
-                                                    : "badge-outline"
+                                            className={`px-3 md:px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+                                                formData.skills.includes(skill)
+                                                    ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white border-blue-600 shadow-md"
+                                                    : "border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-blue-400 hover:text-gray-900 dark:hover:text-white"
                                                 }`}
                                         >
                                             {skill}
-                                            {formData.skills.includes(skill) && (
-                                                <span className="ml-2">✓</span>
-                                            )}
+                                            {formData.skills.includes(skill) && <span className="ml-2">✓</span>}
                                         </button>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* Certifications */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Certifications
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                    {CERTIFICATIONS.map((cert) => (
-                                        <label
-                                            key={cert}
-                                            className="flex items-center gap-2 cursor-pointer p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition"
-                                        >
-                                            <input
-                                                type="checkbox"
-                                                checked={formData.certifications.includes(cert)}
-                                                onChange={() => handleCertificationToggle(cert)}
-                                                className="checkbox checkbox-primary"
-                                            />
-                                            <span className="text-sm text-gray-700 dark:text-gray-300">
-                                                {cert}
-                                            </span>
-                                        </label>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Work Environment */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Work Environment
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                    <select
-                                        name="workEnvironment"
-                                        value={formData.workEnvironment}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    >
-                                        <option value="Remote">Remote</option>
-                                        <option value="Hybrid">Hybrid</option>
-                                        <option value="Onsite">Onsite</option>
-                                    </select>
-                                    <select
-                                        name="companySize"
-                                        value={formData.companySize}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    >
-                                        <option value="Startup">Startup</option>
-                                        <option value="Small">Small (10-50)</option>
-                                        <option value="Medium">Medium (51-500)</option>
-                                        <option value="Large">Large (501-5000)</option>
-                                        <option value="Enterprise">Enterprise (5000+)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            {/* Additional Information */}
-                            <div>
-                                <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                                    Additional Information
-                                </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <select
-                                        name="employmentType"
-                                        value={formData.employmentType}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    >
-                                        <option value="Full-time">Full-time</option>
-                                        <option value="Part-time">Part-time</option>
-                                        <option value="Contract">Contract</option>
-                                        <option value="Freelance">Freelance</option>
-                                    </select>
-                                    <input
-                                        type="number"
-                                        name="leadershipYears"
-                                        placeholder="Years in Leadership (optional)"
-                                        min="0"
-                                        max="60"
-                                        value={formData.leadershipYears}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    />
-                                    <input
-                                        type="number"
-                                        name="currentSalary"
-                                        placeholder="Current Annual Salary (optional)"
-                                        min="0"
-                                        value={formData.currentSalary}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    />
-                                    <input
-                                        type="text"
-                                        name="techStack"
-                                        placeholder="Main Tech Stack (optional)"
-                                        value={formData.techStack}
-                                        onChange={handleInputChange}
-                                        className="input-field"
-                                    />
-                                </div>
-                            </div>
-
                             {/* Submit Button */}
-                            <div className="pt-6">
+                            <div className="pt-4 md:pt-6">
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="btn btn-primary btn-lg w-full text-lg"
+                                    className="w-full px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 hover:shadow-lg text-white font-bold text-base md:text-lg rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                 >
                                     {loading ? (
                                         <>
-                                            <span className="loading loading-spinner"></span>
-                                            Calculating...
+                                            <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            <span>Calculating...</span>
                                         </>
                                     ) : (
                                         <>
-                                            Calculate My Worth
-                                            <svg
-                                                className="w-5 h-5"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth={2}
-                                                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                                                />
+                                            <span>Calculate My Salary</span>
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                             </svg>
                                         </>
                                     )}

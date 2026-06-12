@@ -2,22 +2,20 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <div className="hero min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800">
-      <div className="hero-content text-center py-20">
-        <div className="max-w-2xl mx-auto px-4 slide-in-up">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+    <div className="hero min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+      <div className="hero-content text-center py-20 px-4">
+        <div className="max-w-2xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight">
             <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent">
               Discover Your True Market Worth
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-            AI-powered salary predictions for engineers and technology
-            professionals worldwide. Get instant insights into your earning
-            potential.
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-xl mx-auto">
+            AI-powered salary predictions for engineers and technology professionals worldwide. Get instant insights into your earning potential.
           </p>
 
           {/* Hero Stats */}
-          <div className="grid grid-cols-3 gap-4 mb-10 py-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-10 py-8">
             <div className="stat bg-white/50 dark:bg-slate-800/50 backdrop-blur rounded-lg">
               <div className="stat-figure text-primary">
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,23 +46,25 @@ export default function Hero() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#predict" className="btn btn-primary btn-lg">
-              Calculate My Worth
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link
+              href="#predict"
+              className="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 hover:shadow-lg text-white font-bold text-base md:text-lg rounded-lg transition-all duration-200 inline-flex items-center gap-2 w-full sm:w-auto justify-center"
+            >
+              <span>Calculate My Salary</span>
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
-            </a>
-            <a href="#features" className="btn btn-outline btn-lg">
+            </Link>
+            <Link
+              href="#features"
+              className="px-6 md:px-8 py-3 md:py-4 border-2 border-gray-300 dark:border-slate-600 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-slate-800 font-bold text-base md:text-lg rounded-lg transition-all duration-200 w-full sm:w-auto text-center"
+            >
               Learn More
-            </a>
+            </Link>
           </div>
         </div>
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-10 right-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
     </div>
   );
 }

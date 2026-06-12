@@ -42,71 +42,73 @@ export default function ResultsPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-900">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-blue-50/30 to-white dark:from-slate-900 dark:via-slate-800/30 dark:to-slate-900">
       <Navbar />
       
       <main className="flex-1">
-        <div className="section-container py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Result */}
-            <div className="lg:col-span-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16">
+          {/* Main Grid - Responsive */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            {/* Main Result - Takes 3 columns on desktop */}
+            <div className="lg:col-span-3">
               <ResultCard result={result} />
             </div>
 
-            {/* Sidebar - Previous Results */}
+            {/* Sidebar - Previous Results - Takes 1 column on desktop, full width on mobile */}
             <div className="lg:col-span-1">
-              <div className="card bg-white dark:bg-slate-800 shadow-lg sticky top-24">
-                <div className="card-body">
-                  <h3 className="card-title text-gray-900 dark:text-white mb-4">
-                    Previous Predictions
+              <div className="space-y-4">
+                {/* Previous Results Card */}
+                <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg sticky top-20 md:top-24">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                    <span>📊</span> Recent Predictions
                   </h3>
                   
                   {previousResults.length > 0 ? (
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       {previousResults.map((pred, index) => (
                         <div
                           key={index}
-                          className="p-3 rounded-lg bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 cursor-pointer transition"
+                          className="p-4 rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-700 dark:to-slate-600 hover:shadow-md transition-all cursor-pointer hover:scale-105 transform"
                         >
-                          <div className="font-semibold text-gray-900 dark:text-white">
-                            ${pred.annualSalary?.toLocaleString()}
+                          <div className="font-bold text-gray-900 dark:text-white text-base">
+                            {pred.currencySymbol}{pred.annualSalary?.toLocaleString()}
                           </div>
-                          <div className="text-xs text-gray-600 dark:text-gray-400">
-                            {pred.marketDemand} demand
+                          <div className="text-xs text-gray-600 dark:text-gray-300 mt-1">
+                            <span className={"px-2 py-1 rounded-full text-xs font-semibold " + (pred.marketDemand === "Very High" ? "bg-green-200 text-green-800" : pred.marketDemand === "High" ? "bg-blue-200 text-blue-800" : "bg-amber-200 text-amber-800")}>
+                              {pred.marketDemand} demand
+                            </span>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-6 text-gray-500 dark:text-gray-400">
-                      <p className="text-sm">No previous predictions</p>
+                    <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                      <p className="text-sm">No previous predictions yet</p>
                     </div>
                   )}
                 </div>
-              </div>
 
-              {/* Quick Stats */}
-              <div className="card bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-700 shadow-lg mt-6">
-                <div className="card-body">
-                  <h3 className="card-title text-gray-900 dark:text-white mb-4">
-                    Quick Tips
+                {/* Quick Tips Card */}
+                <div className="bg-gradient-to-br from-amber-400 via-orange-400 to-red-400 rounded-xl p-6 shadow-lg text-white">
+                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                    <span>💡</span> Pro Tips
                   </h3>
-                  <ul className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
-                    <li className="flex gap-2">
-                      <span>💡</span>
-                      <span>Update your skills to increase earning potential</span>
+                  <ul className="space-y-3 text-sm">
+                    <li className="flex gap-3">
+                      <span className="text-lg flex-shrink-0">🎓</span>
+                      <span>Upskill regularly to stay competitive</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span>📚</span>
-                      <span>Consider relevant certifications</span>
+                    <li className="flex gap-3">
+                      <span className="text-lg flex-shrink-0">📈</span>
+                      <span>Leadership roles boost earning potential</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span>🌐</span>
-                      <span>Remote roles often pay better</span>
+                    <li className="flex gap-3">
+                      <span className="text-lg flex-shrink-0">🌍</span>
+                      <span>Remote work often means higher pay</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span>🚀</span>
-                      <span>Leadership experience boosts salary</span>
+                    <li className="flex gap-3">
+                      <span className="text-lg flex-shrink-0">🏢</span>
+                      <span>Larger companies pay more on average</span>
                     </li>
                   </ul>
                 </div>
