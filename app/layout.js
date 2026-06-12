@@ -40,6 +40,7 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <link rel="icon" href="/favicon.png" />
       <body className="min-h-screen flex flex-col">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
