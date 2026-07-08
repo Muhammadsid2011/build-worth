@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const COUNTRIES = [
@@ -243,6 +243,7 @@ const SKILLS = [
 export default function PredictorForm() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
+    const [toastMessage, setToastMessage] = useState("");
     const [formData, setFormData] = useState({
         name: "",
         country: "",
@@ -256,6 +257,13 @@ export default function PredictorForm() {
         companySize: "Medium",
         workEnvironment: "Hybrid",
     });
+
+    useEffect(() => {
+        if (!toastMessage) return;
+
+        const timeout = window.setTimeout(() => setToastMessage(""), 4000);
+        return () => window.clearTimeout(timeout);
+    }, [toastMessage]);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -278,7 +286,7 @@ export default function PredictorForm() {
         e.preventDefault();
 
         if (!formData.country || !formData.city || !formData.field) {
-            alert("Please fill in required fields: Country, City, and Field");
+            setToastMessage("Please fill in required fields: Country, City, and Field");
             return;
         }
 
@@ -307,7 +315,11 @@ export default function PredictorForm() {
             router.push("/results");
         } catch (error) {
             console.error("Error:", error);
-            alert(`Error: ${error.message || "Failed to get prediction. Please try again."}`);
+            const friendlyMessage = error.message?.includes("high traffic") || error.message?.includes("Too many requests") || error.message?.includes("429") || error.message?.includes("overloaded")
+                ? "Gemini couldn't resolve the request because of high traffic on their models. Please try again shortly."
+                : error.message || "Failed to get prediction. Please try again.";
+
+            setToastMessage(friendlyMessage);
         } finally {
             setLoading(false);
         }
@@ -318,6 +330,12 @@ export default function PredictorForm() {
     return (
         <section id="predict" className="py-16 md:py-24 bg-gradient-to-b from-white via-blue-50/30 to-white dark:from-slate-900 dark:via-slate-800/30 dark:to-slate-900">
             <div className="px-4 sm:px-6 lg:px-8">
+                {toastMessage && (
+                    <div className="fixed top-4 right-4 z-50 max-w-sm rounded-lg border border-amber-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur dark:border-amber-700 dark:bg-slate-800/95">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">{toastMessage}</p>
+                    </div>
+                )}
+
                 <div className="max-w-2xl mx-auto">
                     {/* Section Header */}
                     <div className="text-center mb-8 md:mb-12">

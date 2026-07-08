@@ -81,10 +81,16 @@ export async function POST(request) {
       );
     }
 
-    if (error.message.includes("Rate limit")) {
+    if (
+      error.message.includes("Rate limit") ||
+      error.message.includes("429") ||
+      error.message.includes("overloaded") ||
+      error.message.includes("high traffic") ||
+      error.message.includes("temporarily unavailable")
+    ) {
       return Response.json(
-        { error: "Too many requests. Please try again later." },
-        { status: 429 }
+        { error: "Gemini couldn't resolve the request because of high traffic on their models. Please try again shortly." },
+        { status: 503 }
       );
     }
 
